@@ -1,0 +1,47 @@
+<section class="orders-card">
+  <header class="orders-card__header">
+    <div>
+      <span class="orders-card__badge">Remote MFE :4201</span>
+      <h2 class="orders-card__title">Enterprise Orders</h2>
+    </div>
+  </header>
+
+  @if (ctx.session(); as user) {
+    <div class="session-banner session-banner--active">
+      <div>
+        <strong>Authenticated User:</strong> {{ user.email }}
+        <span class="role-pill">{{ user.role }}</span>
+      </div>
+      <code class="token-preview">Token: {{ user.token.slice(0, 24) }}...</code>
+    </div>
+
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th class="text-right">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders; track order.id) {
+          <tr>
+            <td class="mono">{{ order.id }}</td>
+            <td>{{ order.title }}</td>
+            <td>
+              <span class="status-pill" [class.status-pill--paid]="order.status === 'PAID'">
+                {{ order.status }}
+              </span>
+            </td>
+            <td class="text-right">{{ order.amount | currency }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <div class="session-banner session-banner--warning">
+      <strong>Access Restricted:</strong> Please sign in via the Shell header to load order records.
+    </div>
+  }
+</section>

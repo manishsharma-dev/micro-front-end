@@ -1,12 +1,27 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { MfeContextService } from 'shared-kernel';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
+  standalone: true,
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   templateUrl: './app.html',
+  styleUrl: './app.scss',
 })
 export class App {
-  protected readonly title = signal('shell');
+  readonly ctx = inject(MfeContextService);
+
+  toggleAuth(): void {
+    if (this.ctx.isAuthenticated()) {
+      this.ctx.setSession(null);
+    } else {
+      this.ctx.setSession({
+        userId: 'usr-101',
+        email: 'manish@enterprise.io',
+        role: 'ADMIN',
+        token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.mock-token',
+      });
+    }
+  }
 }

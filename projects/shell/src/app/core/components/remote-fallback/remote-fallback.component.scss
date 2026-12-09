@@ -1,0 +1,19 @@
+.fallback-alert {
+  border: 1px solid #fecaca;
+  border-left: 4px solid #dc2626;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  background-color: #fef2f2;
+  color: #991b1b;
+
+  &__title {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+  }
+
+  &__body {
+    margin: 0;
+    font-size: 0.92rem;
+    color: #7f1d1d;
+  }
+}
